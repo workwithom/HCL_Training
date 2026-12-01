@@ -9,6 +9,20 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+
+/* question:
+Employee Management System
+Use Lambda Expressions, Predicate, Function, Consumer, Supplier and Method References.
+
+Problem statement: Create an Employee Management System that performs the following operations:
+1. Store employee records.
+2. Filter employees whose salary is greater than ₹40,000.
+3. Convert employee names into uppercase.
+4. Display employee details.
+5. Supply a default employee name.
+6. Display all employee names using Method Reference.
+*/
+
 class Employee{
     String name;
     int age;
@@ -59,3 +73,6 @@ public class Employee_Management_System {
                 .forEach(displayDetails);
     }
 }
+
+
+
