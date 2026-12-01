@@ -22,7 +22,7 @@ interface result {
 }
 
 public class lambda_functions {
-    public static void main() {
+    static void main() {
         Display d = () -> System.out.println("displaying");
         ShowName str = name -> System.out.println("Name: " + name);
         calculate cal = (a, b) -> a * b;
