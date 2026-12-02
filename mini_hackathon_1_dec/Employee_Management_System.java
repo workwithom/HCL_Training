@@ -36,8 +36,9 @@ class Employee{
     Employee(){
     this ("Unknown" ,-1 ,-1);
 }
+
     void Display(){
-        System.out.println("Employee name: " + this.name + "  Employee age: " + this.age +"  Employee salary: " + this.salary);
+        System.out.println("Employee name: " + this.name + " , Employee age: " + this.age +" , Employee salary: " + this.salary);
     }
 
 }
@@ -50,27 +51,33 @@ public class Employee_Management_System {
 
         List<Employee> employees = new ArrayList<>(Arrays.asList(e1, e2, e3));
 
+
         Predicate<Employee> highSalary = e -> e.salary > 40000;
-
-        Function<Employee,Employee> uppercase = e -> {
-            e.name = e.name.toUpperCase();
-            return e;
-        };
-
-        Consumer<Employee> displayDetails = Employee::Display;
-
+        System.out.println("high salary employees:");
         employees.stream()
                 .filter(highSalary)
-                .map(uppercase)
-                .forEach(displayDetails);
+                .forEach(Employee::Display);
+
+
+        Function<Employee,String> uppercase = e -> e.name.toUpperCase();
+        System.out.println(" employees name in uppercase:");
+        employees.stream()
+                 .map(uppercase)
+                 .forEach(System.out::println);
 
 
         Supplier<Employee> defaultEmployee = Employee::new;
         employees.add(defaultEmployee.get());
 
-        employees.stream()
-                .map(uppercase)
-                .forEach(displayDetails);
+
+        Consumer<Employee> displayDetails = Employee::Display;
+        System.out.println("all employee details: ");
+        employees.forEach(displayDetails);
+
+
+
+
+
     }
 }
 
