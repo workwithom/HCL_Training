@@ -1,0 +1,848 @@
+20 / 11 / 26
+
+Generics: Generics allow us to write classes, interfaces and methods that work with different data types while maintaining type safety.
+pros:
+type Safety
+no unnessearry explicit typecasting needed
+code reusability
+Errors are detected during compilation.
+
+class box<T> {}
+- Box<Integer> means T becomes Integer.
+  Common generic type conventions:
+  Symbol	Meaning
+  T	Type
+  E	Element
+  K	Key
+  V	Value
+  N	Number
+
+bounded type :  class Calculator<T extends Number> {}
+<T extends Number>
+This is called an upper-bounded type parameter.
+<T extends Comparable<T>>  : integer , String
+
+wildcard in generics ; "  ?  "
+
+A. Unbounded wildcard – ?    :  any type
+B. Upper-bounded wildcard – ? extends    :   public static void display(List<? extends Number> list) {
+
+C. Lower bounded wildcard – ? super
+Accepts:
+- List of Integer
+- List of Number
+- List of Object
+  Meaning: Integer or its superclasses.
+
+The most important comparison
+Syntax				Meaning	        			Main use
+<?>					Unknown type				Read as Object
+<? extends Number>	Number or subclass			Reading values
+<? super Integer>		Integer or superclass		Adding Integer values
+
+
+--------------------------------------------
+
+21 / 11 / 26
+
+
+1. Java Source Code
+Main.java
+Human-readable Java code
+	|
+javac compiler
+	|
+2. Bytecode
+Main.class
+Platform-independent instructions for JVM
+	|
+    JVM
+	|
+3. Execution
+Machine instructions
+Executed on the target platform
+
+
+JDK — Java Development Kit
+Everything required to develop Java applications +
+	 JRE — Java Runtime Environment (conceptual)
+	Runtime libraries and supporting components needed to run Java 		applications like
+		JVM — Java Virtual Machine
+			Loads, verifies and executes Java bytecode.
+
+
+
+JVM is an abstract machine that provides the runtime environment for executing Java bytecode.
+JVM responsibilities :
+Loading class files.
+Verifying bytecode.
+Managing runtime memory.
+Executing bytecode.
+Garbage collection.
+Managing threads and exceptions.
+
+
+JRE is the conceptual runtime package required to run Java applications.
+It includes:
+- JVM.
+- Java class libraries.
+- Supporting runtime components.
+
+
+JDK is the development package.
+
+It includes:
+- Java compiler (javac).
+- Java launcher (java).
+- Debugging and development tools.
+- Runtime components.
+- Java APIs and libraries.
+
+
+JVM internally :
+1. Class Loader Subsystem : loading, linking, initialization
+2. Runtime Data Areas:
+3. Execution Engine
+4. Garbage Collector
+5. JNI and Native Libraries
+
+ class loader :
+bootstrap class loader (parent of all  class loader ) ex . java.lang.*;
+extension class loader : other than java , like javax.*; JAXP
+Application class loader : your defined classes.
+
+ Linking : verify , preparation , resolution
+
+ Initialization : static variables assigned ,static blocks executed  .
+
+Static block executed first time only when class loaded.
+
+runtime data area :
+
+entire code will be kept in method area.
+memory for the objects and its instance variables allocated in heap area.
+execution of method occurs in stack area , stores local info, thread specific.
+pc register holds address of each instruction which is currently executed or to be executed.
+native method area store native code like non-java , c or C++ functions in application.
+
+
+execution engine:
+executes the loaded bytecode.
+
+It primarily uses:
+- Interpreter
+- JIT Compiler
+Interpreter: Executes bytecode instructions.
+JIT Compiler: Identifies frequently executed code and compiles it into native machine code to improve performance.
+
+Garbage Collector reclaims memory occupied by eligible objects. (those who no longer referenced )
+Garbage collection is automatic, but its exact timing is not guaranteed.
+
+JNI - java native interface
+sometimes java may need OS level native libraries (those are in C or C++) , JNI allows Java code to interact with native code
+
+complete flow after " java Main"
+1. Class Loader
+   Loads Main.class into JVM.
+2. Bytecode Verifier
+   Checks whether the bytecode is structurally valid and safe to execute under JVM verification rules.
+3. Runtime Memory Allocation
+   JVM uses runtime data areas such as Heap and Java Stack.
+4. Execution Engine
+   Interpreter executes bytecode, while JIT may compile frequently executed code into native instructions.
+5. Garbage Collector
+   Reclaims memory from objects that are no longer reachable.
+
+
+
+why need different data types : cuz java is a statically typed language. checked at compile time.
+
+
+Primitive
+
+8 built-in primitive types
+- byte
+- short
+- int
+- long
+- float
+- double
+- char
+- boolean
+
+Reference
+
+References to objects
+- Arrays
+- String
+- Classes
+- Interfaces
+- Enums
+
+
+byte	  8 bits	    -128 to 127
+short  16 bits	    -32,768 to 32,767
+int	  32 bits	    -2³¹ to 2³¹−1
+long	  64 bits	    -2⁶³ to 2⁶³−1
+
+float	        32 bits	Approximately 6–7 decimal digits
+double	64 bits	Approximately 15–16 decimal digits
+
+Interview point: The default integer type in Java is int.
+Interview point: double is the default floating-point type.
+Unlike C or C++, Java does not treat 0 and 1 as boolean values.
+
+
+Local variables : inside method or block
+Instance variables : inside class but outside method , without static keyword.
+Remember: local variables do not receive these default values.
+
+
+
+23 / 11 / 2026
+Operators are symbols that perform operations on operands.
+Arithmetic operators
+Relational operators
+Logical operators
+Assignment operators
+compound assignment operators.
+Ternary operator
+Bitwise operators
+
+Type Casting in Java
+	Widening Casting (Implicit)
+	byte a = 10;
+	short b = a;
+	int c = b;
+	long d = c;
+	float e = d;
+	double f = e;
+	Narrowing Casting (Explicit)
+	double price = 99.99;
+	int result = (int) price;
+
+Type promotion in expressions
+byte a = 10;
+byte b = 20;
+// byte result = a + b; // Compilation error
+int result = a + b;
+ but still need result in byte then ,  byte result = (byte) (a + b);
+
+
+Control Flow Statements
+Decision Making
+	if, else, switch
+
+Iteration
+	for, while, do-while
+
+Jump Statements
+	break, continue
+
+modern switch :
+String type = switch (day) {
+    case 1, 7 -> "Weekend";
+    case 2, 3, 4, 5, 6 -> "Weekday";
+    default -> "Invalid";
+};
+
+
+OOP:
+OOP is a programming paradigm that organizes software around objects containing data and behaviour.
+
+A class is a blueprint or template used to define the properties and behaviours of objects.
+
+An object is a runtime instance of a class.
+
+Fields represent the state or data of an object.
+Methods represent the behaviour or actions of an object.
+
+A constructor is a special member of a class that is executed when an object is created.
+
+Rules of constructors
+1. Constructor name must match the class name.
+2. Constructors do not have a return type, not even void.
+3. Constructors are invoked during object creation.
+4. Constructors can be overloaded.
+5. Constructors are not inherited.
+6. A constructor cannot be overridden.
+
+Default constructor
+No-argument constructor
+Parameterized constructor
+
+"this" is a reference to the current object.
+uses of 'this' : Access current object's fields,Call current object's method,Call another constructor
+
+Important rule: this() must be the first statement in a constructor.
+
+You cannot call this() and super() together in the same constructor as separate constructor invocations.
+
+super is used to refer to the immediate parent class.
+
+Important:
+- super() must be the first constructor statement.
+- If neither this() nor super() is explicitly written, Java inserts an implicit super() call where applicable.
+- If the parent class has no accessible no-argument constructor, the child constructor must explicitly invoke an accessible parent constructor.
+
+Constructor Chaining: Calling super() inside the child constructor doesn't build a new object; it simply runs the parent's initialization logic on the already allocated memory block so the inherited fields get their proper starting values.
+
+Access modifiers control the visibility and accessibility of classes, constructors, fields and methods.
+
+
+Java has four access levels:
+Modifier				Same class		Same package		Subclass in another package		Other package
+private				Yes					No					No						No
+Default (package-private)	Yes					Yes					No*						No
+protected				Yes					Yes					Yes**					No
+public				Yes					Yes					Yes						Yes
+
+* A subclass in another package cannot access a package-private member through inheritance.
+
+** A subclass in another package can access a protected instance member through inheritance, subject to Java's protected-access rules.
+
+Important interview point
+A top-level Java class can generally be declared public or package-private. It cannot be declared private or protected.
+
+
+A package is a mechanism for grouping related Java classes and interfaces.
+
+Think of packages as folders used to organize a large application.
+
+Important: The java.lang package is automatically imported, which is why we can use classes such as String, System and Math without explicitly importing them.
+
+Common built-in packages
+Package	Purpose
+java.lang	String, System, Math, Object
+java.util	Collections, Scanner, ArrayList
+java.io	File handling and I/O
+java.time	Date and time API
+java.sql	Database connectivity
+
+Putting everything together — Mini Project
+
+## account.java
+
+package bank;
+
+public class Account {
+
+    private String accountHolder;
+    private double balance;
+
+    public Account(String accountHolder, double balance) {
+
+        this.accountHolder = accountHolder;
+        this.balance = balance;
+    }
+
+    public void deposit(double amount) {
+
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    public void withdraw(double amount) {
+
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+        } else {
+            System.out.println("Invalid withdrawal");
+        }
+    }
+
+    public void displayBalance() {
+
+        System.out.println("Account Holder: " + accountHolder);
+        System.out.println("Balance: " + balance);
+    }
+}
+
+## Main.java
+
+import bank.Account;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Account account = new Account("Om", 10000);
+
+        account.deposit(2000);
+
+        account.withdraw(3000);
+
+        account.displayBalance();
+    }
+}
+
+
+
+24 / 11 / 26
+
+
+Inheritance:
+
+Inheritance is an OOP mechanism in which a class acquires accessible members of another class and can extend or customize its behaviour.
+
+Important rules of inheritance
+- Java uses extends for class inheritance.
+- A class can directly extend only one class.
+- A child class can add its own fields and methods.
+- A child class can override eligible inherited methods.
+- Constructors are not inherited.
+- Private members are not directly accessible in the child class.
+- Every Java class ultimately inherits from Object, except Object itself.
+
+Single inheritance
+Multilevel inheritance
+Hierarchical inheritance
+Multiple inheritance
+Hybrid inheritance
+
+Why doesn't Java support Multiple inheritance?
+One important reason is the Diamond Problem.
+Imagine both parent classes contain a method with the same signature.
+
+Which implementation should the child inherit?
+       A
+      / \
+     B   C
+      \ /
+       D
+
+If B and C both inherit from A and override the same method, D could face ambiguity about which implementation to use.
+
+Java avoids this problem by disallowing multiple inheritance of classes.
+
+
+Polymorphism:
+In Java, polymorphism allows the same method name or reference type to represent different behaviours depending on the situation.
+
+Compile-time polymorphism — Method Overloading.
+	When multiple methods in the same class have the same name but different parameter lists, it is called method overloading.
+	Rules of method overloading:
+	1.Number of parameters
+	2.Data types of parameters
+	3.Order of parameter types
+Can we overload methods by changing only the return type?
+No.
+Can static methods be overloaded?
+Yes.
+Can main() be overloaded?
+Yes.
+
+Runtime polymorphism — Method Overriding.
+	Method overriding happens when a subclass provides its own implementation of an eligible method inherited from its parent class.
+
+Rules of method overriding
+1. Inheritance must be involved.
+2. Method name and parameter list must match.
+3. Return type must be the same or covariant for reference types.
+4. The overriding method cannot reduce visibility.
+5. Private methods cannot be overridden.
+6. Final methods cannot be overridden.
+7. Static methods are hidden, not overridden.
+8. Constructors cannot be overridden.
+
+- Reference type: Animal
+- Actual object type: Dog
+The reference type determines which members are accessible at compile time.
+
+The actual object's runtime class determines which overridden instance method implementation executes.
+
+
+Dynamic method dispatch
+Upcasting
+Downcasting
+
+[   in inheritance :
+In Java, upcasting converts a subclass reference to a superclass reference, while downcasting converts a superclass reference back to a subclass reference. Both apply to object references in an inheritance hierarchy (and are analogous to widening and narrowing for primitive types).
+]
+
+Abstract Class vs Interface
+
+This is one of the most frequently asked Java interview questions.
+Feature				Abstract Class			Interface
+Declaration			abstract class			interface
+Instantiation			Not allowed			Not allowed
+Constructors			Yes					No
+Instance variables		Yes					No ordinary instance fields
+Static variables			Yes					Yes, implicitly public static final
+Abstract methods		Yes					Yes
+Concrete methods		Yes					Yes
+Default methods		Not a special feature		Yes
+Multiple inheritance		Cannot extend multiple classes	A class can implement multiple interfaces
+Inheritance keyword		extends				implements
+
+When should you use an abstract class?
+Use it when related classes share:
+- Common state.
+- Common implementation.
+- A common base-class relationship.
+Example: Employee, Manager, Developer.
+When should you use an interface?
+Use it when you want to define:
+- A common capability.
+- A contract across potentially unrelated classes.
+- An interchangeable implementation.
+Example: Payment, Comparable, Runnable.
+
+
+
+25/11/26
+
+
+Exception handling:
+
+Important: An exception is not necessarily a programming mistake. It can also happen because of unexpected runtime conditions, such as a missing file or unavailable database.
+
+
+Object
+.|,
+Throwable
+.|.
+
+1.Error
+Serious JVM/system-level problems
+Examples: OutOfMemoryError, StackOverflowError
+
+2.Exception
+Conditions applications may handle
+Checked exceptions is checked by the compiler.
+IOException, SQLException
+
+Unchecked exceptions
+RuntimeException and its subclasses
+
+
+Other common unchecked exceptions:
+- NullPointerException
+- ArithmeticException
+- NumberFormatException
+- ArrayIndexOutOfBoundsException
+- IllegalArgumentException
+
+try: Contains code that may throw an exception.
+catch: Handles a matching exception.
+finally: Executes when control leaves the try/catch structure, subject to exceptional JVM termination.
+
+Can finally execute without catch? -Yes.
+The finally block is commonly used for cleanup operations. For resources such as files and database connections, prefer try-with-resources where applicable.
+
+throw:
+Used to explicitly throw an exception.
+throws:
+Used in a method declaration to indicate that the method may pass an exception to its caller.
+
+
+Difference
+throw								throws
+Used to throw an exception			Declares possible exceptions
+Used inside a method/block			Used in method declaration
+Followed by an exception object		Followed by exception class names
+Throws one exception object at a time	Can declare multiple exception types
+
+Remember: throws does not handle an exception. It passes responsibility to the caller.
+
+Custom exceptions:
+Design choice: If you extend Exception, you create a checked exception. If you extend RuntimeException, you create an unchecked exception. Choose based on whether callers should be forced to handle or declare the condition.
+
+try-with-resources
+The try-with-resources statement is a Java exception-handling feature (introduced in Java 7) that automatically closes resources—such as files, network sockets, and database connections—once the block finishes executing. This prevents resource leaks and eliminates the need for verbose finally blocks.
+
+
+26 / 11 / 26
+
+Collections are dynamic data structures that provide reusable ways to store and manipulate groups of objects.
+
+List, Set, and Queue are part of the Collection hierarchy.
+Map is part of the Collections Framework, but it does not extend Collection.
+
+
+A List represents an ordered collection.
+
+Characteristics:
+- Maintains positional order.
+- Allows duplicate elements.
+- Supports index-based access.
+- Allows multiple null values in common implementations such as ArrayList.
+
+Accessing an element by index is fast because Java can directly calculate its position.
+When its internal array runs out of capacity, ArrayList creates a larger array and copies the existing elements into it.
+
+A LinkedList stores elements in nodes
+Each node contains:
+- Data.
+- Reference to previous node.
+- Reference to next node.
+
+get(index) is O(n).
+
+Comparison
+Operation					ArrayList				LinkedList
+Access by index		  	O(1)				   	   O(n)
+Add at end				Amortized O(1)		   O(1)
+Add/remove at beginning		O(n)					   O(1)
+Insert/remove in middle		O(n)					   O(1) once node is located
+Memory					Generally lower		Higher due to node references
+
+Practical recommendation: Use ArrayList as the default List in most ordinary application code. LinkedList is useful when its node-based insertion/removal or deque behaviour specifically fits the workload.
+
+
+Set Interface
+A Set stores unique elements.
+It does not allow duplicate elements.
+
+HashSet
+- No guaranteed iteration order.
+- Does not allow duplicates.
+- Average O(1) add, remove and contains, assuming good hash distribution.
+- Allows one null element.
+
+LinkedHashSet
+- Maintains insertion order.
+- Does not allow duplicates.
+- Usually O(1) basic operations.
+- Allows one null element.
+
+TreeSet
+- Maintains sorted order.
+- Does not allow duplicates.
+- O(log n) basic operations.
+- Normally uses natural ordering or a Comparator.
+
+Map Interface
+Map stores data in key-value pairs.
+	Every key must be unique.
+	Values can be duplicated.
+	Adding an existing key replaces its previous value.
+
+HashMap:
+1. Calculates the hash of the key.
+2. Uses the hash to determine a bucket.
+3. Stores the key-value entry in that bucket.
+4. When retrieving, it calculates the hash again and locates the relevant bucket.
+5. It checks key equality to find the correct entry.
+
+Important Map methods
+Method	        Purpose
+put()	        Insert/update key-value pair
+get()	        Retrieve value by key
+remove()	    Remove key-value pair
+containsKey()	Check if key exists
+containsValue()	Check if value exists
+keySet()	    Get all keys
+values()	    Get all values
+entrySet()	    Get all key-value entries
+getOrDefault()	Get value or fallback
+
+HashMap handles collisions using linked nodes, and in certain conditions, converts a heavily populated bucket into a balanced tree.
+
+Important interview concepts:
+- hashCode() helps determine the bucket.
+- equals() helps identify whether two keys are logically equal.
+- Equal objects must have equal hash codes.
+- Unequal objects can have the same hash code.
+- HashMap allows one null key and multiple null values.
+- HashMap does not guarantee iteration order.
+
+HashMap vs LinkedHashMap vs TreeMap
+Feature				    HashMap					LinkedHashMap					     TreeMap
+Order				    No guarantee			Insertion order by default			Sorted keys
+Null key				One							One							    Generally not allowed with natural ordering
+Basic operation		    Average O(1)				Average O(1)					O(log n)
+Internal structure		Hash table				Hash table + linked order			Red-black tree
+
+
+Queue Interface
+A Queue generally follows FIFO:
+First In, First Out.
+
+Important Queue methods
+Method	Behaviour when unsuccessful
+add()	Throws exception
+offer()	Returns false
+remove()	Throws exception
+poll()		Returns null
+element()	Throws exception
+peek()	Returns null
+
+PriorityQueue
+Unlike a normal FIFO queue, PriorityQueue processes elements according to priority.
+
+
+30 / 11 / 26
+
+Functional interface and lambda functions .
+
+functional programming :
+Java supports functional programming through features introduced in Java 8.
+
+Important concepts include:
+- Lambda expressions.
+- Functional interfaces.
+- Method references.
+- Streams API.
+- Functional composition.
+Java is not a purely functional programming language. It supports functional programming alongside object-oriented programming.
+
+
+Lambda Expressions:
+A lambda expression is a concise way to represent an implementation of a functional interface.
+
+
+Lambda syntax
+ (parameters) → expression
+
+Example
+(a, b) → a + b
+
+No parameters:
+() -> System.out.println("Hello");
+
+
+One parameter:
+x -> x * x;
+
+
+Multiple parameters:
+(a, b) -> a + b;
+
+
+Multiple statements:
+(a, b) -> {
+    int sum = a + b;
+    return sum;
+};
+
+Remember:
+- One parameter can omit parentheses.
+- Multiple parameters require parentheses.
+- A single expression can omit braces and an explicit return.
+- Multiple statements require braces and an explicit return when a value is expected.
+
+
+Functional Interfaces:
+A functional interface is an interface containing exactly one abstract method.
+It is also called a SAM interface (Single Abstract Method).
+
+Important rules
+A functional interface:
+- Must have exactly one abstract method.
+- Can have multiple default methods.
+- Can have multiple static methods.
+- Can contain methods inherited from Object without breaking its functional-interface status.
+- Can be marked with @FunctionalInterface.
+
+
+2 ways to use it :
+1 . by anonymous class
+2 . by lambda expresssion
+
+
+Java provides ready-made functional interfaces in:
+java.util.function
+
+Predicate     T → boolean
+Function      T → R
+Consumer      T → void
+Supplier      () → T
+
+
+Predicate :  is used when you want to test a condition.
+Predicate<Integer> isAdult = age -> age >= 18;
+
+Useful Predicate methods:
+Method		Purpose
+test()			Evaluate condition
+and()			Combine conditions using AND
+or()			Combine conditions using OR
+negate()		Reverse condition
+isEqual()		Create equality predicate
+
+Predicate<Integer> result =  greaterThan10.and(isEven);
+
+
+Function: accepts one input and returns a result.
+Function<String, Integer> getLength = str -> str.length();
+
+Useful Function methods:
+- apply()
+- andThen()
+- compose()
+- identity()
+
+
+Consumer :
+Consumer accepts an input but does not return a value.
+Consumer<String> print =
+            name -> System.out.println(name);
+
+Useful Consumer method:
+- accept()
+- andThen()
+
+Supplier :
+Supplier doesn't accept any input but returns a value.
+
+Supplier<String> message =
+            () -> "Welcome to Java";
+
+method : get()
+
+Complete comparison:
+Interface			Input				Output			Method
+
+Predicate				T				Boolean			test()
+Function				T				R				apply()
+Consumer			    T				void			accept()
+Supplier				None			T				get()
+
+
+Predicate = condition.
+Function = transformation.
+Consumer = action.
+Supplier = value provider.
+
+
+Method References
+A method reference is a shorter way of writing certain lambda expressions.
+
+ClassName::methodName
+or
+ObjectName :: methodName
+
+
+There are four common forms:
+Type									    Example
+Static method reference					    Math::abs
+Instance method of a particular object		System.out::println
+Instance method of an arbitrary object		String::toUpperCase
+Constructor reference						ArrayList::new
+
+
+Example:
+List<String> names =
+    Arrays.asList("aman", "rahul", "priya");
+
+names.stream()
+     .map(String::toUpperCase)
+     .forEach(System.out::println);
+
+
+
+Variable capture in Lambda Expressions
+A lambda expression can access local variables from the surrounding method if they are final or effectively final.
+
+
+
+
+
+
+
+
+
+
+

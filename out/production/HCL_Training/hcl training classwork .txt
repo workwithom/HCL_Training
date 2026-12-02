@@ -1,0 +1,188 @@
+18 / 11 / 26
+	java basics : data types , its range , conditional statements , operators , etc
+	oop : encapsulation polymorphism abstraction inheritance
+
+19 / 11 / 26
+	java : exceptional handling , try, catch, finally, throw ,throws
+
+20 / 11 / 26
+	java : file handling , generics , bounded types , wild cards , try-with-resources
+	heap vs stack , garbage collection , common memory pitfalls.
+
+file handling
+
+file class object
+f1.createNewFile()
+
+
+        File f1 = new File("abc.txt");
+        //boolean create = f1.createNewFile();
+        FileReader fr1 = new FileReader(f1);
+        //System.out.println(create);
+        System.out.println(f1.getName());
+
+	filewriter
+
+23 / 11 / 26
+
+
+Collection framework in java
+Interable interface
+generics , bounded types , wild cards , try-with-resources
+	heap vs stack , garbage collection , common memory pitfalls.
+
+
+primitive to object , auto-boxing
+object to primitive , unboxing
+Integer.parseInt(number);
+Interger.valueOf(number/string/char);
+
+public class A<T extends Number> {
+    T a;
+    Integer b;
+
+    A(T a, Integer b) {
+        this.a = a;
+        this.b = b;
+    }
+
+    // Return double so it works accurately whether T is Integer, Double, or Float
+    double result() {
+        return a.doubleValue() + b.doubleValue();
+    }
+}
+
+
+
+25 / 11 / 26
+
+MAP interface and all classes
+study similar properties of classes implementing map interface
+
+variables 3 types : local , instance , static
+
+" . " is a member access operator, expilicit invocation
+
+big bracet I , big Bracet F  -> arr.length
+
+.length is instance variable
+
+type casting
+ byte  a = 135   ; error      -128 to 127
+byte a =  (byte) 135 ;
+ // a =  -121
+
+labelName;    break labelName;
+label continue;
+
+enahnced for loop
+while loop  : entry control loop
+do while loop  : exit control loop
+
+how constructer assign a value to instantiate  a instance variable
+
+access modifiers
+top most class cannot be private
+inheritance - diamond problem
+
+java me operator overloading nahi hoti except + .
+method overlaoding  , compiler check signature (name and parameter list)
+
+void m1(int a )
+void m1(int... a) - varArgs method  - store in array form .
+method overriding   allows only go type return type.
+	-increase readability of method
+one method can have only one varargs parameter.
+
+
+
+27 / 11 / 26 assessment 1
+
+30 / 11 / 26
+
+databases fundamentals.
+
+
+
+interface :
+for abtraction ,
+for multiple inheritance .
+for loose coupling .
+
+int add()  -  by default public and asbtract  , provided by java compiler .
+
+functional interface
+@ annotation, @FunctionalInterface tells to compiler
+only one abstract method .
+
+inside Lang package
+
+four important interfaces.
+predicate   T-> Boolean            Boolean test( T t);
+funcrion    T-> R
+Consumer   T -> void
+Supplier   () -> T
+
+
+Lamda expression use to support FP , introduced in java 8
+
+non static inner class in nested class is inner class.
+-member inner class
+-local inner class
+-anonymous inner class
+
+lambda expression do not replace interfaces . it  provide a shorter way to implement it.
+
+types of lambda expressions .
+
+1. no parameter , no return value .
+2. one parameter , no return value.
+3. multiple parameter , no return value
+4. multiple parameter , with return value
+5. multiple parameter , multiple lines with return value
+
+
+list.forEach(num -> System.out.println(num));
+
+
+
+1 / 12 / 2026  - mini hackathon 1  :
+
+Employee Management System
+Use Lambda Expressions, Predicate, Function, Consumer, Supplier and Method References.
+
+Problem statement: Create an Employee Management System that performs the following operations:
+1. Store employee records.
+2. Filter employees whose salary is greater than ₹40,000.
+3. Convert employee names into uppercase.
+4. Display employee details.
+5. Supply a default employee name.
+6. Display all employee names using Method Reference.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
